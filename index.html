@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Мой счётчик</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #0b0b12;
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+}
+
+.app {
+  width: 100%;
+  max-width: 450px;
+  text-align: center;
+}
+
+h1 {
+  font-size: 30px;
+}
+
+.counter {
+  background: #191925;
+  border: 1px solid #39394f;
+  border-radius: 25px;
+  padding: 40px 20px;
+  margin: 30px 0;
+}
+
+.counter span {
+  color: #aaa;
+  font-size: 20px;
+}
+
+#count {
+  font-size: 85px;
+  font-weight: bold;
+  margin-top: 20px;
+}
+
+button {
+  width: 100%;
+  padding: 20px;
+  margin: 9px 0;
+  border: none;
+  border-radius: 15px;
+  background: #6554f5;
+  color: white;
+  font-size: 22px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:active {
+  opacity: 0.7;
+}
+
+.reset {
+  background: #343443;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+  <h1>МОЁ ПРИЛОЖЕНИЕ</h1>
+  <p>Счётчик</p>
+
+  <div class="counter">
+    <span>ТВОЙ СЧЁТ</span>
+    <div id="count">0</div>
+  </div>
+
+  <button id="plus">+1</button>
+  <button id="minus">-1</button>
+  <button id="reset" class="reset">Сбросить</button>
+</div>
+
+<script>
+let count = 0;
+
+const display = document.getElementById("count");
+
+document.getElementById("plus").addEventListener("click", () => {
+  count++;
+  display.textContent = count;
+});
+
+document.getElementById("minus").addEventListener("click", () => {
+  count--;
+  display.textContent = count;
+});
+
+document.getElementById("reset").addEventListener("click", () => {
+  count = 0;
+  display.textContent = count;
+});
+</script>
+</body>
+</html>
+
